@@ -9,10 +9,12 @@ import {
   CartesianGrid,
 } from "recharts";
 
-const StatCard = ({ label, value }) => (
-  <div className="border border-neutral-500 rounded-lg p-4 flex-1 text-center">
-    <div className="text-2xl font-bold">{value}</div>
-    <div className="text-xs uppercase opacity-50 mt-1">{label}</div>
+const StatCard = ({ label, value, color }) => (
+  <div className="border border-[var(--border-c)] bg-[var(--surface)] rounded-xl p-4 flex-1 text-center">
+    <div className="text-2xl font-display font-semibold" style={{ color: color || "var(--text)" }}>
+      {value}
+    </div>
+    <div className="text-xs uppercase tracking-wide text-[var(--text-muted)] mt-1">{label}</div>
   </div>
 );
 
@@ -44,44 +46,58 @@ const Dashboard = ({ books }) => {
       <div className="w-full md:w-3/4 lg:w-1/2 flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row gap-3">
           <StatCard label="Total Books" value={books.length} />
-          <StatCard label="Completed" value={statusData[2].count} />
-          <StatCard label="Currently Reading" value={statusData[1].count} />
-          <StatCard label="Avg Rating" value={avgRating === "—" ? avgRating : `${avgRating} ★`} />
+          <StatCard label="Completed" value={statusData[2].count} color="#4ade80" />
+          <StatCard label="Currently Reading" value={statusData[1].count} color="var(--gold)" />
+          <StatCard
+            label="Avg Rating"
+            value={avgRating === "—" ? avgRating : `${avgRating} ★`}
+            color="var(--gold)"
+          />
         </div>
 
-        <div className="border border-neutral-500 rounded-lg p-4">
-          <p className="text-sm font-semibold uppercase opacity-60 mb-3">
+        <div className="border border-[var(--border-c)] bg-[var(--surface)] rounded-xl p-4">
+          <p className="text-sm font-display font-semibold text-[var(--text-muted)] mb-3">
             Status Breakdown
           </p>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={statusData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#4443" />
-              <XAxis dataKey="name" stroke="#888" fontSize={12} />
-              <YAxis allowDecimals={false} stroke="#888" fontSize={12} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff14" />
+              <XAxis dataKey="name" stroke="#8b90a0" fontSize={12} />
+              <YAxis allowDecimals={false} stroke="#8b90a0" fontSize={12} />
               <Tooltip
-                contentStyle={{ background: "#222", border: "1px solid #555" }}
+                contentStyle={{
+                  background: "#1b1f2a",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  borderRadius: 8,
+                  color: "#ede9e3",
+                }}
               />
-              <Bar dataKey="count" fill="#a3a3a3" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="count" fill="#e3a94c" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="border border-neutral-500 rounded-lg p-4">
-          <p className="text-sm font-semibold uppercase opacity-60 mb-3">
+        <div className="border border-[var(--border-c)] bg-[var(--surface)] rounded-xl p-4">
+          <p className="text-sm font-display font-semibold text-[var(--text-muted)] mb-3">
             Books Added Over Time
           </p>
           {monthlyData.length === 0 ? (
-            <p className="text-sm opacity-50">No data yet — add some books first.</p>
+            <p className="text-sm text-[var(--text-muted)]">No data yet — add some books first.</p>
           ) : (
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={monthlyData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#4443" />
-                <XAxis dataKey="month" stroke="#888" fontSize={12} />
-                <YAxis allowDecimals={false} stroke="#888" fontSize={12} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#ffffff14" />
+                <XAxis dataKey="month" stroke="#8b90a0" fontSize={12} />
+                <YAxis allowDecimals={false} stroke="#8b90a0" fontSize={12} />
                 <Tooltip
-                  contentStyle={{ background: "#222", border: "1px solid #555" }}
+                  contentStyle={{
+                    background: "#1b1f2a",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    borderRadius: 8,
+                    color: "#ede9e3",
+                  }}
                 />
-                <Bar dataKey="count" fill="#a3a3a3" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" fill="#e3a94c" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}
