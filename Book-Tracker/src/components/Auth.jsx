@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { useAuth } from "../hooks/useAuth";
-
+// import { useAuth } from "../hooks/useAuth";
+import { useAuth } from "../context/AuthContext";   // ✅
 const Auth = () => {
   const { login, signup, loading, error } = useAuth();
   const [mode, setMode] = useState("login");

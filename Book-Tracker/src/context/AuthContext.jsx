@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import request from "../api/client";
-import { AuthContext } from "./AuthContext";
+
+const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(() => localStorage.getItem("token"));
@@ -10,6 +11,20 @@ export const AuthProvider = ({ children }) => {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [streak, setStreak] = useState(null);
+
+  useEffect(() => {
+    if (!token) {
+      setStreak(null);
+      return;
+    }
+    request("/auth/me", { token })
+      .then((u) => {
+        setStreak(u.streak);
+        setUser((prev) => (prev ? { ...prev, isPro: u.isPro } : prev));
+      })
+      .catch(() => {});
+  }, [token]);
 
   const persist = (data) => {
     setToken(data.token);
@@ -52,6 +67,15 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const upgrade = async () => {
+    const updated = await request("/auth/upgrade", { method: "PATCH", token });
+    setUser((prev) => {
+      const next = { ...prev, isPro: updated.isPro };
+      localStorage.setItem("user", JSON.stringify(next));
+      return next;
+    });
+  };
+
   const logout = () => {
     setToken(null);
     setUser(null);
@@ -61,9 +85,11 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ token, user, loading, error, signup, login, logout }}
+      value={{ token, user, loading, error, streak, setStreak, signup, login, logout, upgrade }}
     >
       {children}
     </AuthContext.Provider>
   );
 };
+
+export const useAuth = () => useContext(AuthContext);
