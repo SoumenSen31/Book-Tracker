@@ -6,10 +6,10 @@ const Infobar = ({ total, wishlist, completed, reading, filter, onFilter }) => {
     return (
       <button
         onClick={() => onFilter(key)}
-        className={`text-sm rounded-full px-4 py-2 border transition-all ${
+        className={`text-sm rounded-full px-4 py-2 border ${
           active
-            ? "bg-gradient-to-r from-[#e3a94c] to-[#d1913a] text-[#1a1305] border-transparent shadow-[0_0_16px_rgba(227,169,76,0.35)] font-semibold"
-            : "bg-[var(--surface)] border-[var(--border-c)] text-[var(--text-muted)] hover:border-[var(--gold)]/50 hover:text-[var(--text)]"
+            ? "bg-white text-black border-white font-semibold"
+            : "bg-transparent border-neutral-500 opacity-70 hover:opacity-100"
         }`}
       >
         {label} <span className="opacity-70">{count}</span>

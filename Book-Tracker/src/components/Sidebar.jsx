@@ -16,7 +16,7 @@ const NavButton = ({ active, onClick, children }) => (
 const StatRow = ({ label, value, color }) => (
   <div className="flex items-center justify-between text-sm py-1">
     <span className="flex items-center gap-2 text-[var(--text-muted)]">
-      <span className="w-2 h-2 rounded-full" style={{ background: color }} />
+      <span className="w-2 h-2 rounded-full shrink-0" style={{ background: color }} />
       {label}
     </span>
     <span className="font-display font-semibold" style={{ color }}>
@@ -25,22 +25,11 @@ const StatRow = ({ label, value, color }) => (
   </div>
 );
 
-const Sidebar = ({
-  view,
-  setView,
-  user,
-  streak,
-  upgrade,
-  logout,
-  total,
-  wishlist,
-  reading,
-  completed,
-}) => {
+const Sidebar = ({ view, setView, user, streak, logout, total, wishlist, reading, completed }) => {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex md:flex-col md:w-72 md:min-h-screen bg-[var(--surface)] border-r border-[var(--border-c)] p-6">
+      <aside className="hidden md:flex md:flex-col md:w-72 md:shrink-0 md:min-h-screen bg-[var(--surface)] border-r border-[var(--border-c)] p-6">
         <h1 className="font-display text-2xl font-semibold bg-gradient-to-r from-[#f0c479] to-[#e3a94c] bg-clip-text text-transparent">
           📖 Book Tracker
         </h1>
@@ -73,26 +62,11 @@ const Sidebar = ({
               🔥 {streak.current} day streak
             </span>
           )}
-          {!user.isPro ? (
-            <div className="text-xs text-[var(--text-muted)]">
-              Free · {total}/15 books
-              <button
-                onClick={upgrade}
-                className="btn btn-xs mt-2 w-full bg-transparent border border-[var(--gold)] text-[var(--gold)] rounded-lg"
-              >
-                Upgrade to Pro
-              </button>
-            </div>
-          ) : (
-            <span className="text-xs font-semibold" style={{ color: "var(--violet)" }}>
-              ⭐ Pro member
-            </span>
-          )}
           <div className="border-t border-[var(--border-c)] pt-3 flex items-center justify-between">
-            <span className="text-sm text-[var(--text-muted)]">Hi, {user.name}</span>
+            <span className="text-sm text-[var(--text-muted)] truncate">Hi, {user.name}</span>
             <button
               onClick={logout}
-              className="btn btn-xs bg-[var(--surface-2)] border border-[var(--border-c)] hover:border-red-400/60 rounded-lg"
+              className="btn btn-xs shrink-0 bg-[var(--surface-2)] border border-[var(--border-c)] hover:border-red-400/60 rounded-lg"
             >
               Log out
             </button>
@@ -139,21 +113,9 @@ const Sidebar = ({
           <span>
             {total} books · {reading} reading
           </span>
-          <div className="flex items-center gap-2">
-            {streak && streak.current > 0 && (
-              <span style={{ color: "var(--gold)" }}>🔥 {streak.current}</span>
-            )}
-            {!user.isPro ? (
-              <button
-                onClick={upgrade}
-                className="btn btn-xs bg-transparent border border-[var(--gold)] text-[var(--gold)] rounded-lg"
-              >
-                Upgrade
-              </button>
-            ) : (
-              <span style={{ color: "var(--violet)" }}>⭐ Pro</span>
-            )}
-          </div>
+          {streak && streak.current > 0 && (
+            <span style={{ color: "var(--gold)" }}>🔥 {streak.current} day streak</span>
+          )}
         </div>
       </div>
     </>

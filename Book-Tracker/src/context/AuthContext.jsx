@@ -19,10 +19,7 @@ export const AuthProvider = ({ children }) => {
       return;
     }
     request("/auth/me", { token })
-      .then((u) => {
-        setStreak(u.streak);
-        setUser((prev) => (prev ? { ...prev, isPro: u.isPro } : prev));
-      })
+      .then((u) => setStreak(u.streak))
       .catch(() => {});
   }, [token]);
 
@@ -67,15 +64,6 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const upgrade = async () => {
-    const updated = await request("/auth/upgrade", { method: "PATCH", token });
-    setUser((prev) => {
-      const next = { ...prev, isPro: updated.isPro };
-      localStorage.setItem("user", JSON.stringify(next));
-      return next;
-    });
-  };
-
   const logout = () => {
     setToken(null);
     setUser(null);
@@ -85,7 +73,7 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ token, user, loading, error, streak, setStreak, signup, login, logout, upgrade }}
+      value={{ token, user, loading, error, streak, setStreak, signup, login, logout }}
     >
       {children}
     </AuthContext.Provider>

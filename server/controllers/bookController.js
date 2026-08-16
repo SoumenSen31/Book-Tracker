@@ -7,8 +7,6 @@ const nextStatus = {
   completed: "want to read",
 };
 
-const FREE_BOOK_LIMIT = 15;
-
 export const getBooks = async (req, res) => {
   const books = await Book.find({ user: req.userId }).sort({ createdAt: 1 });
   res.json(books);
@@ -18,17 +16,6 @@ export const addBook = async (req, res) => {
   const { name, author, status, cover } = req.body;
   if (!name || !author) {
     return res.status(400).json({ message: "Title and author are required" });
-  }
-
-  const user = await User.findById(req.userId);
-  if (!user.isPro) {
-    const count = await Book.countDocuments({ user: req.userId });
-    if (count >= FREE_BOOK_LIMIT) {
-      return res.status(403).json({
-        message: `Free plan is limited to ${FREE_BOOK_LIMIT} books. Upgrade to Pro for unlimited books.`,
-        limitReached: true,
-      });
-    }
   }
 
   const book = await Book.create({

@@ -39,16 +39,6 @@ export const login = async (req, res) => {
   }
 };
 
-export const upgrade = async (req, res) => {
-  const user = await User.findByIdAndUpdate(
-    req.userId,
-    { isPro: true },
-    { new: true },
-  ).select("-password");
-  if (!user) return res.status(404).json({ message: "User not found" });
-  res.json(user);
-};
-
 export const getMe = async (req, res) => {
   const user = await User.findById(req.userId).select("-password");
   if (!user) return res.status(404).json({ message: "User not found" });

@@ -10,7 +10,7 @@ import {
 } from "recharts";
 
 const StatCard = ({ label, value, color }) => (
-  <div className="border border-[var(--border-c)] bg-[var(--surface)] rounded-xl p-4 flex-1 text-center">
+  <div className="glass rounded-xl p-4 flex-1 text-center">
     <div className="text-2xl font-display font-semibold" style={{ color: color || "var(--text)" }}>
       {value}
     </div>
@@ -55,7 +55,7 @@ const Dashboard = ({ books }) => {
           />
         </div>
 
-        <div className="border border-[var(--border-c)] bg-[var(--surface)] rounded-xl p-4">
+        <div className="glass rounded-xl p-4">
           <p className="text-sm font-display font-semibold text-[var(--text-muted)] mb-3">
             Status Breakdown
           </p>
@@ -77,7 +77,7 @@ const Dashboard = ({ books }) => {
           </ResponsiveContainer>
         </div>
 
-        <div className="border border-[var(--border-c)] bg-[var(--surface)] rounded-xl p-4">
+        <div className="glass rounded-xl p-4">
           <p className="text-sm font-display font-semibold text-[var(--text-muted)] mb-3">
             Books Added Over Time
           </p>

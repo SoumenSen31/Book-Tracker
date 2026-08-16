@@ -18,75 +18,67 @@ const Auth = () => {
     }
   };
 
-  const inputClass =
-    "input bg-[var(--surface-2)] border border-[var(--border-c)] w-full focus:border-[var(--gold)] focus:outline-none";
-
   return (
     <div className="w-full min-h-screen flex justify-center items-center p-4">
-      <div className="bg-[var(--surface)] p-6 md:p-10 w-full md:w-3/4 lg:w-1/2 rounded-2xl border border-[var(--border-c)] shadow-[0_0_40px_rgba(227,169,76,0.06)]">
-        <p className="text-2xl font-display font-semibold mb-1">
-          {mode === "login" ? "Welcome back" : "Start your shelf"}
-        </p>
-        <p className="text-sm text-[var(--text-muted)] mb-6">
-          {mode === "login"
-            ? "Log in to your account"
-            : "Create an account to track your books"}
+      <div className="bg-base-700 p-5 md:p-10 w-full md:w-3/4 lg:w-1/2 rounded border border-neutral-200">
+        <p className="text-lg font-bold mb-4">
+          {mode === "login" ? "Log in to your account" : "Create an account"}
         </p>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           {mode === "signup" && (
             <fieldset className="fieldset w-full">
-              <legend className="fieldset-legend text-[var(--text-muted)]">Name</legend>
+              <legend className="fieldset-legend">Name</legend>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 type="text"
-                className={inputClass}
+                className="input bg-transparent w-full"
                 placeholder="Your name"
                 required
               />
             </fieldset>
           )}
           <fieldset className="fieldset w-full">
-            <legend className="fieldset-legend text-[var(--text-muted)]">Email</legend>
+            <legend className="fieldset-legend">Email</legend>
             <input
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               type="email"
-              className={inputClass}
+              className="input bg-transparent w-full"
               placeholder="you@example.com"
               required
             />
           </fieldset>
           <fieldset className="fieldset w-full">
-            <legend className="fieldset-legend text-[var(--text-muted)]">Password</legend>
+            <legend className="fieldset-legend">Password</legend>
             <input
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               type="password"
-              className={inputClass}
+              className="input bg-transparent w-full"
               placeholder="At least 6 characters"
               minLength={6}
               required
             />
           </fieldset>
 
-          {error && <p className="text-red-400 text-sm">{error}</p>}
+          {error && <p className="text-red-500 text-sm">{error}</p>}
 
           <button
             type="submit"
             disabled={loading}
-            className="btn w-full bg-gradient-to-r from-[#f0c479] to-[#d1913a] text-[#1a1305] font-semibold border-none shadow-[0_0_20px_rgba(227,169,76,0.25)] hover:shadow-[0_0_28px_rgba(227,169,76,0.4)] transition-shadow"
+            className="btn w-full bg-transparent border border-neutral-500"
           >
             {loading ? "Please wait..." : mode === "login" ? "Log In" : "Sign Up"}
           </button>
         </form>
 
-        <p className="text-sm mt-5 text-[var(--text-muted)] text-center">
+        <p className="text-sm mt-4 opacity-70 text-center">
           {mode === "login" ? "Don't have an account?" : "Already have an account?"}{" "}
           <button
             type="button"
             onClick={() => setMode(mode === "login" ? "signup" : "login")}
-            className="underline text-[var(--violet)]"
+            className="underline"
           >
             {mode === "login" ? "Sign up" : "Log in"}
           </button>

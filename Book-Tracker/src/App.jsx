@@ -9,7 +9,7 @@ import useBooks from "./hooks/useBooks";
 import { useAuth } from "./context/AuthContext";
 
 const App = () => {
-  const { user, token, logout, streak, setStreak, upgrade } = useAuth();
+  const { user, token, logout, streak, setStreak } = useAuth();
   const { books, loading, handleDelete, onAdd, handleStatus, handleDetails, handleProgress } = useBooks(token);
   const [filter, setFilter] = useState("all");
   const [view, setView] = useState("list");
@@ -20,12 +20,7 @@ const App = () => {
   };
 
   if (!user) return <Auth />;
-  if (loading)
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-[var(--text-muted)]">Loading your books...</p>
-      </div>
-    );
+  if (loading) return <p className="text-center mt-10 opacity-60">Loading your books...</p>;
 
   const filterebooks = books.filter((book) => {
     if (filter === "wishlist") return book.status === "want to read";
@@ -33,41 +28,24 @@ const App = () => {
     if (filter === "completed") return book.status === "completed";
     return true;
   });
+
   return (
-    <div className="flex flex-col justify-center items-center p-4 min-h-screen">
-      <div className="w-full md:w-3/4 lg:w-1/2 flex justify-between items-center pt-2 mt-2 rounded-2xl bg-[var(--surface)]/70 backdrop-blur border border-[var(--border-c)] px-4 py-2.5">
+    <div className="flex flex-col justify-center items-center p-4">
+      <div className="w-full md:w-3/4 lg:w-1/2 flex justify-between items-center pt-2">
         <button
           onClick={() => setView(view === "list" ? "dashboard" : "list")}
-          className="text-sm btn btn-xs bg-[var(--surface-2)] border border-[var(--border-c)] hover:border-[var(--gold)]/60 rounded-lg"
+          className="text-sm btn btn-xs bg-transparent border border-neutral-500"
         >
           {view === "list" ? "Dashboard" : "My Books"}
         </button>
         <div className="flex items-center gap-3">
-          {!user.isPro && (
-            <span className="text-xs text-[var(--text-muted)] flex items-center gap-2">
-              Free · {books.length}/15 books
-              <button
-                onClick={upgrade}
-                className="btn btn-xs bg-transparent border border-[var(--gold)] text-[var(--gold)] rounded-lg"
-              >
-                Upgrade to Pro
-              </button>
-            </span>
-          )}
-          {user.isPro && (
-            <span className="text-xs font-semibold" style={{ color: "var(--violet)" }}>
-              ⭐ Pro
-            </span>
-          )}
           {streak && streak.current > 0 && (
-            <span className="text-sm" style={{ color: "var(--gold)" }}>
-              🔥 {streak.current} day streak
-            </span>
+            <span className="text-sm">🔥 {streak.current} day streak</span>
           )}
-          <span className="text-sm text-[var(--text-muted)] mr-1">Hi, {user.name}</span>
+          <span className="text-sm opacity-60 mr-3">Hi, {user.name}</span>
           <button
             onClick={logout}
-            className="text-sm btn btn-xs bg-[var(--surface-2)] border border-[var(--border-c)] hover:border-red-400/60 rounded-lg"
+            className="text-sm btn btn-xs bg-transparent border border-neutral-500"
           >
             Log out
           </button>
@@ -84,7 +62,7 @@ const App = () => {
             reading={books.filter((b) => b.status === "reading").length}
             completed={books.filter((b) => b.status === "completed").length}
           />
-          <Input onAdd={onAdd} onUpgrade={upgrade} />
+          <Input onAdd={onAdd} />
           <Infobar
             total={books.length}
             wishlist={books.filter((b) => b.status === "want to read").length}
