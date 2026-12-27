@@ -201,6 +201,7 @@ export function App() {
                 {v === "library" && <span className="lbl ml-auto text-xs font-semibold" style={{ color: "var(--dim)" }}>{books.length}</span>}
               </button>))}
           </nav>
+          
           <div className="mt-auto flex items-center gap-3 pt-4">
             <span className="font-display grid h-11 w-11 place-items-center rounded-full text-lg font-semibold" style={{ background: "var(--accent-soft)", color: "var(--accent-strong)" }} aria-hidden="true">S</span>
             <div className="lbl min-w-0">
